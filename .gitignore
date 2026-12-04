@@ -58,3 +58,5 @@ asv/warp-lang
 
 # Core dumps
 core.[0-9]*
+/_rocm_extra
+/scratchpad

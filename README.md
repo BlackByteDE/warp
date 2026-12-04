@@ -51,6 +51,29 @@ You can also specify a custom ROCm path with `--rocm-path="..."`.
 - For a non-fat build, building for the default architecture (gfx942) pass `--quick`.
 - To build in debug mode, pass `--mode=debug`.
 
+#### Consumer GPUs: gfx1030 (RX 6800/6900/6950 XT) with distro ROCm
+
+This branch builds and runs on RDNA2 (`gfx1030`) with the ROCm packages of
+Arch/Manjaro (tested: ROCm 7.2.4, RX 6950 XT). Two things differ from the
+Instinct setup above:
+
+- rocWMMA is optional. `warp/native/tile.h` only includes it if the header is
+  present; without it (and on gfx1030, which has no MFMA) tile matmuls use the
+  generic GEMM path.
+- The distro does not install the hipCUB headers with ROCm. `build-gfx1030.sh`
+  downloads the `hipcub` package matching the installed ROCm version, unpacks
+  only its headers into `_rocm_extra/` (nothing is installed system-wide) and
+  builds with `CPATH` pointing there.
+
+```
+./build-gfx1030.sh
+pip install --no-deps dist/warp_lang-*.whl
+```
+
+Requires `uv` and ROCm with `hipcc` under `/opt/rocm`. Override with
+`ROCM_PATH`, `HIP_ARCH`, `ROCM_EXTRA_DIR` or `JOBS`. When using PyTorch alongside
+Warp, install the ROCm build of PyTorch that matches the system ROCm version.
+
 
 
 ## Running Examples
