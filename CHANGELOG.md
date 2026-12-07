@@ -17,6 +17,9 @@
 - Build without rocWMMA: `tile.h` includes `<rocwmma/rocwmma.hpp>` only if the header is available,
   so HIP builds against ROCm installs without rocWMMA (e.g. distro packages, RDNA GPUs) fall back to
   the generic tile GEMM instead of failing to compile.
+- Fix tile reductions, scans and sorts on RDNA GPUs (gfx10, gfx11, gfx12): the warp size was fixed at
+  64 for all AMD targets, but RDNA runs wave32, so e.g. `wp.tile_sum()` returned only half the sum
+  with `block_dim >= 64`.
 
 ## [1.13.0] - 2026-05-04
 
